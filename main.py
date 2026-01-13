@@ -37,7 +37,7 @@ from utils.utils import plot_activations
 
 
 if __name__ == '__main__':
-    # model = torch.load('iterations/iter_107/model_epoch_22.model', weights_only=False).cuda()
+    model = torch.load('iterations/iter_106/model_epoch_22.model', weights_only=False).cuda()
     # # # #
     # modules = model.named_modules()
     # for name, module in modules:
@@ -60,7 +60,7 @@ if __name__ == '__main__':
     activation_lambda = [1] + [2 ** -1] * 6 + [2 ** -2] * 5 + [2 ** -3] * 4 + [2 ** -4] * 2 + [2 ** -5] + [2 ** -6] + [2 ** -7] + [2 ** -8]
     lr_scaling = [True] * 100
     grad_scaling = [True] * 100
-    path = Path('iterations/iter_107/')
+    path = Path('iterations/iter_106/')
 
     train_model(model,
                 lr=lr,

@@ -22,7 +22,7 @@ __all__ = [
 from models.batch_normalization import BatchNorm2d
 
 class quantization(nn.Module):
-    def __init__(self, q=4, s=0, type='n_bits', name='', grad_scaling=False):
+    def __init__(self, q=3, s=0, type='n_bits', name='', grad_scaling=False):
         super().__init__()
         self._lambda = 1
         self.q = q
@@ -448,9 +448,9 @@ class Conv2dQuan(_ConvNd):
 
         if self.use_activation_quantization:
             if self.activation_quantization_module._lambda == 1:
-                input = self.activation_quantization_module(input / 4) * 4
+                input = self.activation_quantization_module(input / 6) * 6
             else:
-                input = torch.clamp(self.activation_quantization_module(input / 4), min=-1, max=1) * 4
+                input = torch.clamp(self.activation_quantization_module(input / 6), min=-1, max=1) * 6
 
         if self.use_weight_quantization:
             with torch.no_grad():
@@ -460,9 +460,9 @@ class Conv2dQuan(_ConvNd):
             weight_norm = (weight - mean) / std
 
             if self.weight_quantization_module._lambda == 1:
-                weight_q = self.weight_quantization_module(weight_norm / 4) * (4 * self.fixed_std[:, None, None, None])
+                weight_q = self.weight_quantization_module(weight_norm / 6) * (6 * self.fixed_std[:, None, None, None])
             else:
-                weight_q = torch.clamp(self.weight_quantization_module(weight_norm / 4), min=-1, max=1) * (4 * std)
+                weight_q = torch.clamp(self.weight_quantization_module(weight_norm / 6), min=-1, max=1) * (6 * std)
 
             return F.conv2d(
                 input, weight_q, bias, self.stride, self.padding, self.dilation, self.groups
@@ -725,7 +725,6 @@ class ResNetQuan(nn.Module):
         x = self.maxpool(x)
 
         x = self.layer1(x)
-        # x = checkpoint(self.layer2, x, use_reentrant=False) # incase of less memory
         x = self.layer2(x)
         x = self.layer3(x)
         x = self.layer4(x)
