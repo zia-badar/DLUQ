@@ -37,8 +37,9 @@ from utils.utils import plot_activations
 
 
 if __name__ == '__main__':
-    model = torch.load('iterations/iter_104/model_epoch_24.model', weights_only=False).cuda()
-    # # # #
+    model = torch.load('iterations/iter_105/model_epoch_24.model', weights_only=False).cuda()
+    # # #
+    # evaluation code
     # modules = model.named_modules()
     # for name, module in modules:
     #     if type(module) == Conv2dQuan and module.kernel_size[0] != 1 and module.kernel_size[0] != 7:
@@ -55,12 +56,12 @@ if __name__ == '__main__':
             if type(module) == Conv2dQuan:
                 module.fixed_std = torch.std(module.weight.detach(), dim=(1, 2, 3))
 
-    lr = [1e-3] + [1e-1] * 6 + [1e-1] * 5 + [1e-2] * 4 + [1e-3] * 2 + [1e-3] + [1e-3] + [1e-3] + [1e-3] + [1e-3] + [1e-3]
+    lr = [1e-3] + [1e-1] * 6 + [1e-1] * 5 + [1e-3] * 4 + [1e-3] * 2 + [1e-3] + [1e-3] + [1e-3] + [1e-3] + [1e-3] + [1e-3]
     weight_lambda = [1] + [2 ** -1] * 6 + [2 ** -2] * 5 + [2 ** -3] * 4 + [2 ** -4] * 2 + [2 ** -5] + [2 ** -6] + [2 ** -7] + [2 ** -8] + [2 ** -9]  + [2 ** -10]
     activation_lambda = [1] + [2 ** -1] * 6 + [2 ** -2] * 5 + [2 ** -3] * 4 + [2 ** -4] * 2 + [2 ** -5] + [2 ** -6] + [2 ** -7] + [2 ** -8] + [2 ** -9] + [2 ** -10]
     lr_scaling = [True] * 100
     grad_scaling = [True] * 100
-    path = Path('iterations/iter_104/')
+    path = Path('iterations/iter_105/')
 
     train_model(model,
                 lr=lr,
