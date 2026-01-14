@@ -1,2 +1,2 @@
-# DBSSQ
-Differentiable, Bit-shifting, and Scalable Quantization without training neural network from scratch
+# DLUQ
+Differentiable, Logrithmic, and Uniform Quantization without training neural network from scratch
